@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f7f6f2;
+  --ink: #22241f;
+  --muted: #77776f;
+  --accent: #9a8665;
+  --line: #e4e1d9;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*::-webkit-scrollbar {
+  display: none;
 }
 
+html { scroll-behavior: smooth; background: var(--paper); }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-outfit), Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+a, button { font-family: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #d9d1c1; color: #22241f; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+[data-interactive-image] {
+  --image-pointer-x: 50%;
+  --image-pointer-y: 50%;
+  isolation: isolate;
+  perspective: 1100px;
+}
+
+[data-interactive-image]::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(
+      240px circle at var(--image-pointer-x) var(--image-pointer-y),
+      rgb(255 255 255 / 28%),
+      transparent 72%
+    ),
+    linear-gradient(135deg, rgb(255 255 255 / 8%), transparent 55%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+[data-interactive-image].is-hovered::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
