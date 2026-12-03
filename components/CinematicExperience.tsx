@@ -839,7 +839,7 @@ export default function CinematicExperience() {
                   </p>
                   <button
                     onClick={() => window.location.reload()}
-                    className="mt-5 border border-white/40 px-5 py-3 text-[10px] uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-[#191B17]"
+                    className="button-hover button-hover--on-dark mt-5 border border-white/40 px-5 py-3 text-[10px] uppercase tracking-[0.16em]"
                   >
                     Try again
                   </button>
@@ -885,7 +885,7 @@ export default function CinematicExperience() {
               aria-controls="site-menu"
               aria-expanded={menuOpen}
               aria-haspopup="dialog"
-              className="grid cursor-pointer h-12 w-12 place-items-center rounded-full border border-current transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+              className="button-hover button-hover--icon grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -947,7 +947,7 @@ export default function CinematicExperience() {
                 target="_blank"
                 rel="noreferrer"
                 data-drawer-link=""
-                className="inline-flex items-center gap-3 hover:text-[#C7B79A]"
+                className="button-hover button-hover--on-dark inline-flex items-center gap-3 px-3 py-2"
               >
                 Speak with us <ArrowRight size={14} />
               </a>
@@ -962,7 +962,7 @@ export default function CinematicExperience() {
         >
           <div
             ref={stickyHeroRef}
-            className="sticky top-0 h-[100svh] overflow-hidden"
+            className="sticky top-0 h-[110svh] lg:h-[100svh] overflow-hidden"
           >
             <canvas
               ref={canvasRef}
@@ -987,13 +987,13 @@ export default function CinematicExperience() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
                     href="#properties"
-                    className="bg-white px-6 py-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#22241F]"
+                    className="button-hover button-hover--on-dark bg-white px-6 py-4 text-[11px] font-medium uppercase tracking-[0.16em] text-[#22241F]"
                   >
                     Explore Properties
                   </a>
                   <a
                     href="#about"
-                    className="border border-white/60 px-6 py-4 text-[11px] uppercase tracking-[0.16em]"
+                    className="button-hover button-hover--on-dark border border-white/60 px-6 py-4 text-[11px] uppercase tracking-[0.16em]"
                   >
                     About Habitat
                   </a>
@@ -1008,7 +1008,7 @@ export default function CinematicExperience() {
                 <p
                   key={key}
                   data-message={key}
-                  className="absolute left-6 top-[46%] max-w-[700px] -translate-y-1/2 text-[38px] font-medium leading-[1.02] tracking-[-0.03em] opacity-0 md:left-[7vw] md:text-[68px]"
+                  className="pointer-events-none absolute left-6 top-[46%] max-w-[700px] -translate-y-1/2 text-[38px] font-medium leading-[1.02] tracking-[-0.03em] opacity-0 md:left-[7vw] md:text-[68px]"
                 >
                   {text}
                 </p>
@@ -1042,16 +1042,18 @@ export default function CinematicExperience() {
         <FinalCTA />
 
         <Footer />
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat with Habitat on WhatsApp"
-          title="Chat with Habitat on WhatsApp"
-          className="animate-bounce hover:animate-none fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-[#25D366] p-3 text-white shadow-lg transition-transform hover:scale-105 sm:bottom-7 sm:right-7"
-        >
-          <FaWhatsapp aria-hidden="true" size={50} />
-        </a>
+        <div className="fixed right-5 bottom-5 z-40">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat with Habitat on WhatsApp"
+            title="Chat with Habitat on WhatsApp"
+            className="w-fit button-hover button-hover--whatsapp animate-bounce flex items-center gap-3 rounded-full bg-[#25D366] p-3 text-white shadow-lg hover:animate-none sm:right-7 sm:bottom-7"
+          >
+            <FaWhatsapp aria-hidden="true" size={50} />
+          </a>
+        </div>
       </main>
     </>
   );
@@ -1117,7 +1119,7 @@ function FeaturedProperties() {
             </p>
             <a
               href="#contact"
-              className="mt-8 inline-flex items-center gap-3 border-b border-[#22241F] pb-2 text-[11px] uppercase tracking-[0.16em]"
+              className="button-hover mt-8 inline-flex items-center gap-3 border-b border-[#22241F] px-3 py-2 text-[11px] uppercase tracking-[0.16em]"
             >
               Talk about your search <ArrowRight size={15} />
             </a>
@@ -1151,7 +1153,7 @@ function FeaturedProperties() {
                   </div>
                   <a
                     href="#contact"
-                    className="mt-1 text-[14px] uppercase tracking-[0.12em]"
+                    className="button-hover mt-1 px-2 py-1 text-[14px] uppercase tracking-[0.12em]"
                   >
                     Enquire
                   </a>
@@ -1197,7 +1199,7 @@ function LivingKinds() {
           </p>
           <a
             href="#contact"
-            className="mt-7 inline-flex border-b border-white pb-2 text-[11px] uppercase tracking-[0.16em]"
+            className="button-hover button-hover--on-dark mt-7 inline-flex border-b border-white px-3 py-2 text-[11px] uppercase tracking-[0.16em]"
           >
             Ask about villas
           </a>
@@ -1228,7 +1230,7 @@ function LivingKinds() {
           </p>
           <a
             href="#contact"
-            className="mt-7 inline-flex border-b border-white pb-2 text-[11px] uppercase tracking-[0.16em]"
+            className="button-hover button-hover--on-dark mt-7 inline-flex border-b border-white px-3 py-2 text-[11px] uppercase tracking-[0.16em]"
           >
             Ask about apartments
           </a>
@@ -1388,7 +1390,7 @@ function AboutAgency() {
           </p>
           <a
             href="#contact"
-            className="mt-8 flex w-fit items-center gap-3 border-b border-[#22241F] pb-2 text-[11px] uppercase tracking-[0.16em]"
+            className="button-hover mt-8 flex w-fit items-center gap-3 border-b border-[#22241F] px-3 py-2 text-[11px] uppercase tracking-[0.16em]"
           >
             Talk to Habitat <ArrowRight size={15} />
           </a>
@@ -1424,7 +1426,7 @@ function LocalGuidance() {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-3 border-b border-[#22241F] pb-2 text-[11px] uppercase tracking-[0.16em]"
+            className="button-hover inline-flex items-center gap-3 border-b border-[#22241F] px-3 py-2 text-[11px] uppercase tracking-[0.16em]"
           >
             Start a conversation <ArrowRight size={15} />
           </a>
@@ -1464,13 +1466,13 @@ function FinalCTA() {
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="bg-white px-7 py-4 text-[11px] uppercase tracking-[0.16em] text-[#22241F]"
+            className="button-hover button-hover--on-dark bg-white px-7 py-4 text-[11px] uppercase tracking-[0.16em] text-[#22241F]"
           >
             Chat on WhatsApp
           </a>
           <a
             href="#properties"
-            className="border border-white/70 px-7 py-4 text-[11px] uppercase tracking-[0.16em]"
+            className="button-hover button-hover--on-dark border border-white/70 px-7 py-4 text-[11px] uppercase tracking-[0.16em]"
           >
             Explore Properties
           </a>
