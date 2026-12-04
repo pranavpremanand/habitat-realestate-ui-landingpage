@@ -917,7 +917,7 @@ export default function CinematicExperience() {
             {!heroReady && (
               <div
                 aria-labelledby="hero-loader-title"
-                className="absolute inset-x-0 top-0 z-30 flex h-[100svh] items-center justify-center bg-white px-6 text-[#191B17]"
+                className="absolute inset-x-0 top-0 z-30 flex h-[110svh] lg:h-[100svh] items-center justify-center bg-white px-6 text-[#191B17]"
               >
                 <div className="flex flex-col items-center text-center">
                   <span className="text-[18px] font-semibold tracking-[0.16em]">
