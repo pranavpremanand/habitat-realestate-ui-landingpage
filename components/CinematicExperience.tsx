@@ -5,7 +5,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { ArrowRight, MapPin, Menu, X } from "lucide-react";
+import { ArrowRight, LoaderCircle, MapPin, Menu, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -98,7 +98,6 @@ export default function CinematicExperience() {
   const [heroReady, setHeroReady] = useState(false);
   const [heroProgress, setHeroProgress] = useState(0);
   const [heroLoadError, setHeroLoadError] = useState(false);
-  const [loaderTitle, setLoaderTitle] = useState("");
   const heroRef = useRef<HTMLElement>(null);
   const stickyHeroRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -702,36 +701,6 @@ export default function CinematicExperience() {
   }, []);
 
   useEffect(() => {
-    if (heroReady) return;
-    const rootOverflow = document.documentElement.style.overflow;
-    const bodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.documentElement.style.overflow = rootOverflow;
-      document.body.style.overflow = bodyOverflow;
-    };
-  }, [heroReady]);
-
-  useEffect(() => {
-    if (heroReady || heroLoadError) return;
-
-    const title = "A better way home\nstarts here.";
-    let characterIndex = 0;
-    let timeoutId: number;
-    const typeNextCharacter = () => {
-      characterIndex += 1;
-      setLoaderTitle(title.slice(0, characterIndex));
-      if (characterIndex < title.length) {
-        timeoutId = window.setTimeout(typeNextCharacter, 42);
-      }
-    };
-
-    timeoutId = window.setTimeout(typeNextCharacter, 180);
-    return () => window.clearTimeout(timeoutId);
-  }, [heroReady, heroLoadError]);
-
-  useEffect(() => {
     if (!menuOpen) return;
     const drawer = menuDrawerRef.current;
     if (!drawer) return;
@@ -772,99 +741,14 @@ export default function CinematicExperience() {
 
   return (
     <>
-      {!heroReady && (
-        <div
-          aria-labelledby="hero-loader-title"
-          className="fixed inset-0 z-[100] flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#191B17] px-6 text-[#F7F6F2] md:px-10"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-[#9A8665]/15 blur-[120px]"
-          />
-          <div className="relative w-full max-w-[720px]">
-            <div className="mt-20 md:mt-28">
-              {heroLoadError && (
-                <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-white/60">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B49A70]" />
-                  Unable to load your experience
-                </p>
-              )}
-              <h1
-                id="hero-loader-title"
-                aria-label={
-                  heroLoadError
-                    ? "We’re having trouble loading the home tour."
-                    : "Preparing your experience"
-                }
-                aria-live="off"
-                className="mt-6 max-w-[650px] whitespace-pre-line text-[clamp(42px,8vw,82px)] font-medium leading-[0.98] tracking-[-0.05em]"
-              >
-                {heroLoadError
-                  ? "We’re having trouble loading the home tour."
-                  : loaderTitle}
-                {!heroLoadError && (
-                  <span
-                    aria-hidden="true"
-                    className="ml-1 inline-block h-[0.85em] w-[2px] translate-y-[0.06em] animate-pulse bg-[#B49A70]"
-                  />
-                )}
-              </h1>
-            </div>
-            <div className="mt-16">
-              <div
-                aria-label="Hero frames loaded"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={heroProgress}
-                className="h-[2px] overflow-hidden bg-white/15"
-                role="progressbar"
-              >
-                <div
-                  className="h-full bg-[#B49A70] transition-[width] duration-300 ease-out"
-                  style={{ width: `${heroProgress}%` }}
-                />
-              </div>
-              <div className="mt-4 flex items-center justify-between text-[10px] uppercase tracking-[0.18em]">
-                <span className="text-white/60">
-                  {heroLoadError
-                    ? "The home tour could not be loaded."
-                    : "Loading the home tour"}
-                </span>
-                {!heroLoadError && <span>{heroProgress}%</span>}
-              </div>
-              {heroLoadError ? (
-                <div className="mt-8">
-                  <p className="text-[13px] text-white/65">
-                    Check your connection, then try again.
-                  </p>
-                  <button
-                    onClick={() => window.location.reload()}
-                    className="button-hover button-hover--on-dark mt-5 border border-white/40 px-5 py-3 text-[10px] uppercase tracking-[0.16em]"
-                  >
-                    Try again
-                  </button>
-                </div>
-              ) : (
-                <p className="sr-only" aria-live="polite">
-                  Loading hero frames: {heroProgress}% complete.
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-      <main
-        aria-hidden={!heroReady}
-        inert={!heroReady}
-        className={`transition-opacity duration-500 ${
-          heroReady ? "opacity-100" : "pointer-events-none opacity-100"
-        }`}
-      >
+      <main>
         <nav
           className={`fixed inset-x-0 top-0 z-[80] h-[76px] border-b transition-colors duration-300 ${
             menuOpen
               ? "border-transparent bg-transparent text-white"
-              : "border-white/20 bg-black/10 text-white"
+              : heroReady
+                ? "border-white/20 bg-black/10 text-white"
+                : "border-[#191B17]/10 bg-white text-[#191B17]"
           }`}
         >
           <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between px-5 md:px-10">
@@ -969,9 +853,14 @@ export default function CinematicExperience() {
               className="absolute inset-0 h-full w-full"
               role="img"
               aria-label="Cinematic view of a contemporary Kerala residence"
+              aria-hidden={!heroReady}
             />
             <div className="absolute inset-0 bg-black/25" />
-            <div className="relative z-10 flex h-full max-w-[1600px] flex-col justify-center px-6 md:px-10 lg:px-[7vw]">
+            <div
+              aria-hidden={!heroReady}
+              inert={!heroReady}
+              className="relative z-10 flex h-full max-w-[1600px] flex-col justify-center px-6 md:px-10 lg:px-[7vw]"
+            >
               <div data-hero-title>
                 <h1 className="max-w-[790px] text-[52px] font-medium leading-[0.98] tracking-[-0.04em] md:text-[78px] lg:text-[96px]">
                   Find a place
@@ -1025,6 +914,61 @@ export default function CinematicExperience() {
             <span className="absolute bottom-8 left-6 z-10 hidden text-[14px] uppercase tracking-[0.22em] md:left-10 md:block">
               Vyttila, Ernakulam
             </span>
+            {!heroReady && (
+              <div
+                aria-labelledby="hero-loader-title"
+                className="absolute inset-x-0 top-0 z-30 flex h-[100svh] items-center justify-center bg-white px-6 text-[#191B17]"
+              >
+                <div className="flex flex-col items-center text-center">
+                  <span className="text-[18px] font-semibold tracking-[0.16em]">
+                    HABITAT
+                  </span>
+                  {heroLoadError ? (
+                    <>
+                      <p
+                        id="hero-loader-title"
+                        role="status"
+                        className="mt-8 text-sm text-[#191B17]/70"
+                      >
+                        Unable to load your experience
+                      </p>
+                      <p className="mt-2 text-xs text-[#191B17]/55">
+                        Check your connection, then try again.
+                      </p>
+                      <button
+                        onClick={() => window.location.reload()}
+                        className="button-hover mt-5 border border-[#191B17]/40 px-5 py-3 text-[10px] uppercase tracking-[0.16em]"
+                      >
+                        Try again
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <LoaderCircle
+                        aria-hidden="true"
+                        className="mt-8 h-7 w-7 animate-spin text-[#9A8665]"
+                        strokeWidth={1.5}
+                      />
+                      <p
+                        id="hero-loader-title"
+                        role="status"
+                        className="mt-5 text-xs uppercase tracking-[0.18em] text-[#191B17]/65"
+                      >
+                        Preparing your experience
+                      </p>
+                      <span
+                        aria-label="Hero frames loaded"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={heroProgress}
+                        className="sr-only"
+                        role="progressbar"
+                      />
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
